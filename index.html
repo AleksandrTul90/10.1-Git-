@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TaskFlow</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-labelledby="app-title">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Мини-приложение</p>
+          <h1 id="app-title">TaskFlow</h1>
+          <p class="hero__text">
+            Собирайте задачи на день, отмечайте выполненные и держите фокус на главном.
+          </p>
+        </div>
+        <div class="hero__card" aria-label="Статистика задач">
+          <span class="stat__value" id="total-count">0</span>
+          <span class="stat__label">задач всего</span>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Добавление задачи">
+        <form class="task-form" id="task-form">
+          <label class="sr-only" for="task-input">Новая задача</label>
+          <input
+            id="task-input"
+            name="task"
+            type="text"
+            placeholder="Например: подготовить презентацию"
+            autocomplete="off"
+            maxlength="120"
+            required
+          />
+          <button type="submit">Добавить</button>
+        </form>
+      </section>
+
+      <section class="dashboard" aria-label="Рабочая область задач">
+        <div class="summary">
+          <article>
+            <span id="active-count">0</span>
+            <p>в работе</p>
+          </article>
+          <article>
+            <span id="completed-count">0</span>
+            <p>готово</p>
+          </article>
+          <article>
+            <span id="progress-count">0%</span>
+            <p>прогресс</p>
+          </article>
+        </div>
+
+        <div class="toolbar" aria-label="Фильтры задач">
+          <button class="filter is-active" type="button" data-filter="all">Все</button>
+          <button class="filter" type="button" data-filter="active">В работе</button>
+          <button class="filter" type="button" data-filter="completed">Готово</button>
+          <button class="ghost" type="button" id="clear-completed">Очистить готовые</button>
+        </div>
+
+        <ul class="task-list" id="task-list" aria-live="polite"></ul>
+
+        <div class="empty-state" id="empty-state">
+          <p>Пока задач нет. Добавьте первую задачу выше.</p>
+        </div>
+      </section>
+    </main>
+
+    <template id="task-template">
+      <li class="task-item">
+        <label>
+          <input class="task-toggle" type="checkbox" />
+          <span class="task-title"></span>
+        </label>
+        <button class="delete-task" type="button" aria-label="Удалить задачу">Удалить</button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
